@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VShots Photography | Progress</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0d0d0d;font-family:Inter,sans-serif;color:#fff;padding:40px 20px}
+.container{max-width:900px;margin:auto}.card{background:#171717;padding:40px;border-radius:25px;border:1px solid rgba(255,255,255,.05);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.title{font:600 40px Cinzel,serif;text-align:center;color:#d4af37;letter-spacing:3px;margin-bottom:10px}
+.subtitle{text-align:center;color:#999;margin-bottom:50px}.section{margin-bottom:55px}
+.heading{display:flex;justify-content:space-between;margin-bottom:18px}
+.progress{height:16px;background:#2a2a2a;border-radius:40px;position:relative}
+.fill{height:100%;width:0;border-radius:40px;position:relative;transition:width 2s ease;background:linear-gradient(90deg,#8b6914,#d4af37,#f7dc6f)}
+.fill:before{content:"";position:absolute;left:-100%;top:0;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);animation:shine 2s infinite}
+.bubble{position:absolute;right:-30px;top:-60px;width:65px;height:65px;border-radius:50%;background:#111;border:3px solid #d4af37;display:flex;align-items:center;justify-content:center;font-weight:700;box-shadow:0 0 20px rgba(212,175,55,.5);animation:float 3s ease-in-out infinite,pulse 2s infinite}
+.bubble:after{content:"";position:absolute;bottom:-13px;left:50%;transform:translateX(-50%);border-left:8px solid transparent;border-right:8px solid transparent;border-top:13px solid #d4af37}
+.status{display:flex;justify-content:space-between;margin-top:18px;color:#aaa}.footer{text-align:center;margin-top:30px;padding-top:25px;border-top:1px solid #333;color:#888}
+@keyframes shine{0%{left:-100%}100%{left:150%}}@keyframes float{50%{transform:translateY(-8px)}}@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(212,175,55,.6)}70%{box-shadow:0 0 0 15px rgba(212,175,55,0)}100%{box-shadow:0 0 0 0 rgba(212,175,55,0)}}
+</style></head><body><div class="container"><div class="card">
+<div class="title">PROJECT PROGRESS</div>
+<div class="subtitle">Your wedding memories are being handcrafted with care by VShots Photography.</div>
+<div class="section"><div class="heading"><h2>🎬 VIDEO PRODUCTION</h2><span>70% Complete</span></div><div class="progress"><div class="fill" data-target="70"><div class="bubble">0%</div></div></div><div class="status"><div>Editing in Progress</div><div>Final Review Soon</div></div></div>
+<div class="section"><div class="heading"><h2>📖 ALBUM PRODUCTION</h2><span>80% Complete</span></div><div class="progress"><div class="fill" data-target="80"><div class="bubble">0%</div></div></div><div class="status"><div>Colour Correction & JPEG Conversion</div><div>Ready for Printing</div></div></div>
+<div class="footer">© 2026 VShots Photography • Premium Client Portal</div>
+</div></div>
+<script>
+document.querySelectorAll('.fill').forEach(f=>{let t=+f.dataset.target,b=f.querySelector('.bubble'),v=0;setTimeout(()=>f.style.width=t+'%',300);let i=setInterval(()=>{v++;b.textContent=v+'%';if(v>=t)clearInterval(i)},25);});
+</script>
+</body></html>
